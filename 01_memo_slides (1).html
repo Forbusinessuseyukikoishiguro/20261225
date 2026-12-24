@@ -1,0 +1,225 @@
+<!doctype html><html lang="ja" data-theme="teal"><head><meta charset="utf-8"><meta name="generator" content="training-handbook-slides build_slides.py sha256:b16430685fabb93ecc03fe7c27242377af2d8906c6bd79a97a0fee11b94e16f5"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第1章 メモを1つ作ってみよう（スライド）</title><style>*{box-sizing:border-box}
+:root{--hd:#102f37;--acc:#42b8a8;--acc2:#318b7e;--ink:#172936;--green:#0e635d;--bg:#e6eeee;--line:#d7e3e4;--soft:#dff0ec;--softink:#0d544f;--kick:#a6eadf;--focus:#bd7207}
+:root[data-theme="orange"]{--hd:#3a1d0a;--acc:#f08a24;--acc2:#d9731a;--green:#a3520a;--bg:#f4ece4;--line:#ead9c8;--soft:#fde7cf;--softink:#7a3d05;--kick:#ffd3a1}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Yu Gothic UI",Meiryo,system-ui,sans-serif;overflow:hidden}
+a{color:#075e60}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.deck{position:fixed;inset:0 0 48px 0;overflow:hidden}
+.stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center}
+.slide{display:none;position:absolute;inset:0;width:1280px;height:720px;background:#fff;color:var(--ink);box-shadow:0 8px 30px rgba(16,47,55,.22);grid-template-rows:104px 1fr 40px;overflow:hidden;border-top:8px solid var(--acc2)}
+.slide.on{display:grid}
+/* 見出し */
+.sh{display:flex;align-items:flex-start;gap:20px;border-bottom:2px solid var(--line);margin:0 56px;padding:18px 0 0}
+.sh .badge{flex:none;border-radius:8px;background:var(--soft);color:var(--softink);padding:4px 14px;font-size:22px;font-weight:700;line-height:1.5}
+.sh h2{margin:0;font-size:40px;line-height:1.3;font-weight:700;color:var(--hd)}
+.sh h2 small{font-size:24px;font-weight:600;color:#5b7480;margin-left:.5em}
+/* 本文 */
+.body{padding:20px 56px 8px;display:grid;grid-template-columns:1168px;gap:32px;min-height:0;overflow:hidden;font-size:24px;line-height:1.65}
+.body.two{grid-template-columns:652px 484px}
+.main,.side{min-width:0;min-height:0}
+.body p{margin:0 0 14px}
+.body ul,.body ol{margin:0 0 14px;padding-left:1.5em}
+.body li{margin:4px 0}
+.body h3{margin:0 0 12px;font-size:30px;line-height:1.4;color:var(--green)}
+.body code{font:.9em Consolas,"Yu Gothic UI",monospace;background:#eaf1f1;padding:.05em .3em;border-radius:5px}
+.body kbd{font:.85em Consolas,monospace;border:1px solid #9bb;border-bottom-width:3px;border-radius:6px;padding:0 .4em;background:#f7fafb}
+.body strong{color:var(--hd)}
+.body mark{background:#fff2a8;padding:0 .15em}
+.body>div>:last-child{margin-bottom:0}
+/* コマンド枠 */
+.prompt{margin:0 0 14px;border-radius:12px;overflow:hidden;background:#122a33;color:#f1fbfb}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 16px;background:#1c4651;font-size:18px;font-weight:700}
+.app .bar{background:#18564e}
+.prompt button,.ctl button{border:1px solid #7fb3b5;background:#17313a;color:#fff;padding:3px 14px;border-radius:7px;cursor:pointer;font:inherit}
+.prompt button{font-size:18px}
+pre{margin:0;padding:12px 18px;font:20px/1.5 Consolas,"Yu Gothic UI",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.body pre code,pre code{background:none;padding:0;color:inherit;font:inherit}
+pre.bash,pre.powershell{white-space:pre;overflow-wrap:normal;overflow-x:auto}
+.output,pre.output{background:#f1f6f6;color:var(--ink);border-radius:10px;margin:0 0 14px}
+.body>div>pre{background:#122a33;color:#f1fbfb;border-radius:12px;margin:0 0 14px}
+.body>div>pre.output{background:#f1f6f6;color:var(--ink)}
+/* 囲み */
+.result,.notice,.tip{margin:0 0 14px;padding:12px 18px;border-left:6px solid;border-radius:10px;line-height:1.6}
+.result{background:#edf7ee;border-color:#338a64}.result>p:first-child strong{color:#245938}
+.notice{background:#fff5df;border-color:#a66b10}.notice>p:first-child strong{color:#674300}
+.tip{background:#eef5ff;border-color:#3c78ae}.tip>p:first-child strong{color:#1f4f7a}
+.result>:first-child,.notice>:first-child,.tip>:first-child{margin-top:0}
+.result>:last-child,.notice>:last-child,.tip>:last-child{margin-bottom:0}
+.result pre{background:#fff;color:var(--ink);border-radius:8px;margin:6px 0;padding:6px 12px;font-size:19px}
+.result p,.notice p,.tip p{margin:0 0 8px}
+/* 表・図 */
+.table-wrap{margin:0 0 14px}
+table{width:100%;border-collapse:collapse;font-size:20px;line-height:1.5}
+td,th{padding:6px 12px;border:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft)}
+figure{margin:0 0 14px;text-align:center}
+figure img{max-width:100%;max-height:330px;border:1px solid var(--line);border-radius:8px}
+figcaption{font-size:19px;color:#4a6572;margin-top:6px}
+.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.places>div{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#f7fafb}
+.flow{margin:0 0 14px}.flow figcaption{font-weight:700;margin-bottom:8px}.flow-start,.branch{display:flex;flex-direction:column;align-items:center;gap:4px}
+.branches{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:16px;margin-top:8px}
+.flow-node{border:2px solid var(--acc2);border-radius:10px;padding:4px 14px;background:#f7fafb;font-size:20px}
+.flow-arrow{color:var(--acc2);line-height:1}.branch-title{font-weight:700;color:var(--green)}.loop-label{margin:0;font-size:18px}
+.flow details{display:none}
+/* 表紙・終わり */
+.slide.cover,.slide.end{background:var(--hd);color:#fff;grid-template-rows:1fr;border-top:8px solid var(--acc)}
+.cover .in,.end .in{display:flex;flex-direction:column;justify-content:center;padding:0 110px;gap:18px}
+.kicker{color:var(--kick);font-size:24px;letter-spacing:.14em;font-weight:700}
+.cover h1{margin:0;font-size:68px;line-height:1.3;font-weight:800}
+.cover .sub{font-size:26px;color:#cfe8e6}
+.cover .hint{margin-top:30px;font-size:22px;color:var(--kick)}
+.end h2{margin:0;font-size:56px}
+.end .links{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
+.end .links a,.end .links span{display:inline-block;border:2px solid var(--kick);color:#fff;border-radius:12px;padding:10px 22px;font-size:26px;text-decoration:none}
+.end .links span{opacity:.55}
+/* 1枚に収まらない部品は、文字を小さくする */
+.fit pre{font-size:calc(20px*var(--z));padding:calc(12px*var(--z)) 18px}
+.fit table{font-size:calc(20px*var(--z))}
+.fit p,.fit li{font-size:calc(24px*var(--z));margin-bottom:calc(14px*var(--z))}
+.fit .bar{font-size:calc(18px*var(--z))}
+.fit figure img{max-height:calc(330px*var(--z))}
+/* 区切り */
+.slide.divider{grid-template-rows:1fr;background:var(--soft)}
+.divider .sh{display:none}
+.divider .body{display:flex;flex-direction:column;justify-content:center;padding:0 110px;font-size:28px;gap:16px}
+.divider .body::before{content:attr(data-title);display:block;font-size:52px;font-weight:800;color:var(--hd);line-height:1.3}
+.divider .sf{display:none}
+/* 足元 */
+.sf{display:flex;align-items:center;justify-content:space-between;font-size:18px;color:#5b7480;border-top:1px solid var(--line);margin:0 56px;padding:0}
+.sf .no{font-weight:700;color:var(--hd)}
+/* 操作バー */
+.ctl{position:fixed;left:0;right:0;bottom:0;height:48px;background:var(--hd);color:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;z-index:5}
+.ctl button{padding:5px 14px;white-space:nowrap;flex:none;line-height:1.2}
+@media (max-width:520px){.ctl{gap:6px;padding:0 8px}.ctl button{padding:5px 8px;font-size:13px}.ctl .pos{display:none}}
+.ctl button[disabled]{opacity:.4;cursor:default}
+.ctl .grow{flex:1;min-width:0;height:8px;background:#27505a;border-radius:4px;overflow:hidden}
+.ctl .grow i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.ctl .pos{font-size:15px;min-width:5.5em;text-align:center;font-variant-numeric:tabular-nums}
+.ov{position:fixed;inset:0 0 48px 0;background:rgba(16,47,55,.96);color:#fff;z-index:6;overflow:auto;padding:24px 28px;display:none}
+.ov.on{display:block}
+.ov h2{margin:0 0 12px;font-size:22px}
+.ov ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.ov a{display:block;color:#fff;text-decoration:none;border:1px solid #3f7480;border-radius:10px;padding:8px 12px;font-size:15px;line-height:1.45}
+.ov a:hover,.ov a[aria-current]{background:#1c4651;border-color:var(--acc)}
+.ov a b{display:block;color:var(--kick);font-size:12px;letter-spacing:.06em}
+.rot{display:none;position:fixed;left:0;right:0;top:0;z-index:7;background:#fff5df;color:#674300;padding:8px 14px;font-size:14px;text-align:center}
+@media (orientation:portrait) and (max-width:700px){.rot{display:block}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media print{
+@page{size:1280px 720px;margin:0}
+html,body{height:auto;overflow:visible;background:#fff}
+.deck{position:static;overflow:visible}
+.stage{position:static;transform:none!important;width:auto;height:auto}
+.slide,.slide.on{display:grid;position:relative;box-shadow:none;break-after:page;page-break-after:always;break-inside:avoid}
+.slide:last-child{break-after:auto;page-break-after:auto}
+.ctl,.ov,.rot,.sr,.prompt button{display:none!important}
+body{margin:0}
+.cover,.end,.prompt,.bar,.result,.notice,.tip{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (prefers-reduced-motion:reduce){.ctl .grow i{transition:none}}
+</style></head><body>
+<div class="rot">横向きにすると、見やすくなります。</div>
+<div class="deck"><div class="stage">
+<section class="slide cover" id="p1" data-title="第1章 メモを1つ作ってみよう" aria-label="1枚目 第1章 メモを1つ作ってみよう"><div class="in"><div class="kicker">TRAINING HANDS-ON</div><h1>第1章 メモを1つ作ってみよう</h1><div class="hint">← → キーで進みます（クリックやスワイプでも進めます）。O キーで目次、F キーで全画面です。</div></div></section>
+<section class="slide reading" id="p2" data-title="この章のコンテンツ" aria-label="2枚目 この章のコンテンツ"><header class="sh"><h2>この章のコンテンツ</h2></header><div class="body" data-title="この章のコンテンツ"><div class="main"><ul><li>作業用のフォルダーを作ります。</li><li>メモのファイルを作り、中身を確認します。</li><li>確認した変更をGitに記録します。</li></ul></div></div><footer class="sf"><span>第1章 メモを1つ作ってみよう</span><span class="no">2 / 9</span></footer></section>
+<section class="slide step" id="p3" data-title="フォルダーを作る" aria-label="3枚目 フォルダーを作る"><header class="sh"><span class="badge">STEP 01</span><h2>フォルダーを作る</h2></header><div class="body two" data-title="フォルダーを作る"><div class="main"><p>ターミナルを開き、次のコマンドを実行します。</p><div class="prompt"><div class="bar"><span>VS Code · WSLターミナル</span><button data-copy="copy-0" type="button">コピー</button></div><pre class="bash" id="copy-0" tabindex="0"><code>mkdir memo-demo
+cd memo-demo
+pwd</code></pre></div></div><div class="side"><div class="result"><p><strong>確認する表示</strong></p><p>次のように、<code>memo-demo</code> で終わる場所が表示されていることを確認してください。</p><pre class="output"><code>/home/&lt;ユーザー名&gt;/memo-demo</code></pre></div><blockquote class="tip"><p><strong>TIP</strong></p><p><code>pwd</code> は「Print Working Directory」の略で、いま作業しているフォルダーを表示するコマンドです。</p></blockquote></div></div><footer class="sf"><span>第1章 メモを1つ作ってみよう</span><span class="no">3 / 9</span></footer></section>
+<section class="slide step" id="p4" data-title="Claude Codeにメモを作ってもらう" aria-label="4枚目 Claude Codeにメモを作ってもらう"><header class="sh"><span class="badge">STEP 02</span><h2>Claude Codeにメモを作ってもらう</h2></header><div class="body two" data-title="Claude Codeにメモを作ってもらう"><div class="main"><p>Claude Codeで新しい会話を開き、次のように依頼します。</p><div class="prompt"><div class="bar"><span>Claude Codeの入力欄</span><button data-copy="copy-1" type="button">コピー</button></div><pre class="text" id="copy-1" tabindex="0"><code>memo-demo の中に memo.txt を作り、「はじめてのメモ」と書いてください。
+まだGitには記録しないでください。</code></pre></div></div><div class="side"><aside class="notice"><p><strong>注意：実行許可を求められたら</strong></p><p>実行するコマンド全体と対象を確認してから選びます。内容が分からないときは、Claude Codeに目的と影響を質問してください。</p></aside></div></div><footer class="sf"><span>第1章 メモを1つ作ってみよう</span><span class="no">4 / 9</span></footer></section>
+<section class="slide column" id="p5" data-title="なぜ「まだGitには記録しない」と伝えるのか" aria-label="5枚目 なぜ「まだGitには記録しない」と伝えるのか"><header class="sh"><span class="badge">COLUMN</span><h2>なぜ「まだGitには記録しない」と伝えるのか</h2></header><div class="body" data-title="なぜ「まだGitには記録しない」と伝えるのか"><div class="main"><p>作業の結果を自分の目で確かめてから記録するためです。確認の前に記録すると、問題があったときに戻す手間が増えます。</p></div></div><footer class="sf"><span>第1章 メモを1つ作ってみよう</span><span class="no">5 / 9</span></footer></section>
+<section class="slide step" id="p6" data-title="確認した変更をコミットする" aria-label="6枚目 確認した変更をコミットする"><header class="sh"><span class="badge">STEP 03</span><h2>確認した変更をコミットする</h2></header><div class="body two" data-title="確認した変更をコミットする"><div class="main"><div class="prompt"><div class="bar"><span>Claude Codeの入力欄</span><button data-copy="copy-2" type="button">コピー</button></div><pre class="text" id="copy-2" tabindex="0"><code>今確認した memo.txt の追加を、コミットしてください。
+コミットメッセージは日本語にしてください。</code></pre></div><p>コミットできたら、この章は完了です。</p></div><div class="side"><div class="result"><p><strong>完了の目印</strong></p><p>VS Codeのソース管理を開き、「変更」が空になっていることを確認してください。</p></div></div></div><footer class="sf"><span>第1章 メモを1つ作ってみよう</span><span class="no">6 / 9</span></footer></section>
+<section class="slide divider" id="p7" data-title="必要なときに使う追加プロンプト" aria-label="7枚目 必要なときに使う追加プロンプト"><header class="sh"><h2>必要なときに使う追加プロンプト</h2></header><div class="body" data-title="必要なときに使う追加プロンプト"><div class="main"><p>困った場面に合う例を選び、自分の環境に合わせて使ってください。</p></div></div><footer class="sf"><span>第1章 メモを1つ作ってみよう</span><span class="no">7 / 9</span></footer></section>
+<section class="slide case" id="p8" data-title="回答が期待と違うとき" aria-label="8枚目 回答が期待と違うとき"><header class="sh"><span class="badge">困ったとき</span><h2>回答が期待と違うとき</h2></header><div class="body" data-title="回答が期待と違うとき"><div class="main"><div class="prompt"><div class="bar"><span>Claude Codeの入力欄</span><button data-copy="copy-3" type="button">コピー</button></div><pre class="text" id="copy-3" tabindex="0"><code>次の操作で、期待と違う結果になりました。
+結果：［実際の表示やエラーメッセージを記入］
+原因を調べて、必要な修正をしてください。</code></pre></div></div></div><footer class="sf"><span>第1章 メモを1つ作ってみよう</span><span class="no">8 / 9</span></footer></section>
+<section class="slide end" id="p9" data-title="おわり" aria-label="9枚目 おわり"><div class="in"><div class="kicker">TRAINING HANDS-ON</div><h2>おつかれさまでした</h2><div class="links"><a href="00_intro.html">← 第0章</a><a href="02_next.html">第2章へ →</a><a href="README.html">教材の目次へ戻る</a></div></div></section>
+</div></div>
+<nav class="ov" aria-label="スライドの目次"><h2>スライドの目次</h2><ol><li><a href="#1"><b>表紙</b>第1章 メモを1つ作ってみよう</a></li><li><a href="#2"><b>2</b>この章のコンテンツ</a></li><li><a href="#3"><b>STEP 01</b>フォルダーを作る</a></li><li><a href="#4"><b>STEP 02</b>Claude Codeにメモを作ってもらう</a></li><li><a href="#5"><b>COLUMN</b>なぜ「まだGitには記録しない」と伝えるのか</a></li><li><a href="#6"><b>STEP 03</b>確認した変更をコミットする</a></li><li><a href="#7"><b>7</b>必要なときに使う追加プロンプト</a></li><li><a href="#8"><b>困ったとき</b>回答が期待と違うとき</a></li><li><a href="#9"><b>終わり</b>おわり</a></li></ol></nav>
+<div class="ctl"><button id="bprev" type="button" aria-label="前のスライド">← 前へ</button><button id="bnext" type="button" aria-label="次のスライド">次へ →</button><div class="grow" aria-hidden="true"><i></i></div><span class="pos">1 / 9</span><button id="bov" type="button" aria-expanded="false">目次</button><button id="bfull" type="button">全画面</button></div>
+<div class="sr" id="status" role="status" aria-live="polite"></div>
+<script>(function(){
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+var stage=document.querySelector('.stage'),deck=document.querySelector('.deck');
+var pos=document.querySelector('.ctl .pos'),bar=document.querySelector('.ctl .grow i');
+var prev=document.getElementById('bprev'),next=document.getElementById('bnext');
+var ov=document.querySelector('.ov'),status=document.getElementById('status');
+var cur=0;
+function fit(){
+  var k=Math.min(deck.clientWidth/1280,deck.clientHeight/720);
+  stage.style.transform='translate(-50%,-50%) scale('+k+')';
+}
+function show(n,push){
+  if(n<0)n=0;if(n>=slides.length)n=slides.length-1;
+  slides[cur].classList.remove('on');slides[cur].setAttribute('aria-hidden','true');
+  cur=n;
+  slides[cur].classList.add('on');slides[cur].removeAttribute('aria-hidden');
+  pos.textContent=(cur+1)+' / '+slides.length;
+  bar.style.width=((cur+1)/slides.length*100)+'%';
+  prev.disabled=cur===0;next.disabled=cur===slides.length-1;
+  status.textContent=(cur+1)+'枚目。'+(slides[cur].getAttribute('data-title')||'');
+  if(push!==false){try{history.replaceState(null,'','#'+(cur+1));}catch(e){}}
+  [].forEach.call(ov.querySelectorAll('a'),function(a,i){if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+}
+function toggleOv(f){
+  var on=f===undefined?!ov.classList.contains('on'):f;
+  ov.classList.toggle('on',on);
+  document.getElementById('bov').setAttribute('aria-expanded',on?'true':'false');
+  if(on){var a=ov.querySelector('a[aria-current]');if(a)a.focus();}
+}
+function full(){
+  var d=document;
+  if(d.fullscreenElement){d.exitFullscreen();}
+  else if(d.documentElement.requestFullscreen){d.documentElement.requestFullscreen();}
+}
+prev.addEventListener('click',function(){show(cur-1);});
+next.addEventListener('click',function(){show(cur+1);});
+document.getElementById('bov').addEventListener('click',function(){toggleOv();});
+document.getElementById('bfull').addEventListener('click',full);
+[].forEach.call(ov.querySelectorAll('a'),function(a,i){a.addEventListener('click',function(e){e.preventDefault();show(i);toggleOv(false);});});
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  var t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;
+  var k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'||(k===' '&&t!=='BUTTON')){e.preventDefault();show(cur+1);}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(k==='Home'){e.preventDefault();show(0);}
+  else if(k==='End'){e.preventDefault();show(slides.length-1);}
+  else if(k==='o'||k==='O'){toggleOv();}
+  else if(k==='f'||k==='F'){full();}
+  else if(k==='Escape'){toggleOv(false);}
+});
+var sx=null,sy=null;
+deck.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+deck.addEventListener('touchend',function(e){
+  if(sx===null)return;
+  var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){show(dx<0?cur+1:cur-1);}
+},{passive:true});
+function copyText(s,done){
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(s).then(done,function(){fb(s,done);});}
+  else{fb(s,done);}
+}
+function fb(s,done){
+  var ta=document.createElement('textarea');ta.value=s;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');}catch(e){}
+  document.body.removeChild(ta);done();
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('button[data-copy]');if(!b)return;
+  var el=document.getElementById(b.getAttribute('data-copy'));if(!el)return;
+  var old=b.textContent;
+  copyText(el.textContent,function(){b.textContent='コピー済み';status.textContent='コピーしました';setTimeout(function(){b.textContent=old;},1600);});
+});
+window.addEventListener('resize',fit);
+fit();
+var n=parseInt((location.hash||'').replace('#',''),10);
+slides.forEach(function(s){s.setAttribute('aria-hidden','true');});
+show(isNaN(n)?0:n-1,false);
+window.addEventListener('hashchange',function(){var m=parseInt((location.hash||'').replace('#',''),10);if(!isNaN(m))show(m-1,false);});
+})();
+</script></body></html>
